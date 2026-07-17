@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GANAMOS - Acceso VIP Exclusivo</title>
+    <title>GÓNAMOS - Acceso VIP Exclusivo</title>
     <style>
         * {
             margin: 0;
@@ -406,14 +406,19 @@
 
         <div class="bonus-container">
             <div class="bonus-text">Bono</div>
-            <div class="bonus-amount">15%</div>
-            <div class="bonus-description">Escribinos apretando el botón de abajo</div>
+            <div class="bonus-amount">50%</div>
+            <div class="bonus-description">También 50% en tu primer depósito. Te estamos conectando con un asesor.</div>
         </div>
 
-        <a href="https://wa.link/k0h7cv" class="cta-button" target="_blank">
+        <a href="https://wa.link/k0h7cv" class="cta-button" target="_blank" id="whatsappButton">
             <span class="whatsapp-icon">💬</span>
-            Obtener mi bono ahora
+            Abrir WhatsApp ahora
         </a>
+
+        <div class="bonus-description" style="margin-top: 20px; color: rgba(255,255,255,0.9);">
+            Serás redirigido a WhatsApp en <span id="countdown">3</span> segundos.
+            Si no ocurre, toca el botón.
+        </div>
 
         <div class="benefits">
             <div class="benefit-item">Acceso inmediato a tu cuenta</div>
@@ -422,5 +427,26 @@
             <div class="benefit-item">Retiros sin comisión</div>
         </div>
     </div>
+
+    <script>
+        (function() {
+            const whatsappUrl = 'https://wa.link/k0h7cv';
+            const countdownEl = document.getElementById('countdown');
+            let seconds = 3;
+
+            function updateTimer() {
+                countdownEl.textContent = seconds;
+                if (seconds <= 0) {
+                    clearInterval(timer);
+                    window.location.href = whatsappUrl;
+                    return;
+                }
+                seconds -= 1;
+            }
+
+            const timer = setInterval(updateTimer, 1000);
+            updateTimer();
+        })();
+    </script>
 </body>
 </html>
